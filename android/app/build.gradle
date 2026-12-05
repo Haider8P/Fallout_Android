@@ -1,0 +1,88 @@
+apply plugin: 'com.android.application'
+
+// -Pdual=true builds "Oblivion Dual" (com.tj.oblivion.dual): the HUD and
+// favourites go to the second display. It installs next to the normal app;
+// the native code is the same, so both builds share the CMake outputs.
+def dual = project.hasProperty('dual') && project.property('dual') == 'true'
+// -Pgame=fallout3 / -Pgame=falloutnv build the Fallout ports from the same runtime.
+def game = project.hasProperty('game') ? project.property('game') : 'oblivion'
+// Per game: package, app name, launcher title, folder checks, prefs file, native define.
+// sha: SHA-1s of the exes the port was tested with (empty: any version is accepted).
+def games = [
+    oblivion : [pkg: dual ? 'com.tj.oblivion.dual' : 'com.tj.oblivion', app: dual ? 'Oblivion Dual' : 'Oblivion',
+                title: 'Oblivion', name: 'Oblivion', exe: 'Oblivion.exe', esm: 'Oblivion.esm', iniDir: 'Oblivion',
+                ini: 'Oblivion.ini', dlls: 'd3dx9_27.dll,binkw32.dll',
+                sha: '42b5268a3dc938683c3fe9ea6bdac99744ac6121,0881ee045b332bdab266ecccdd1f2279b89be41d',
+                define: 'GAME_OBLIVION'],
+    fallout3 : [pkg: 'com.tj.fallout3', app: 'Fallout 3', title: 'Fallout 3', name: 'Fallout 3',
+                exe: 'Fallout3.exe', esm: 'Fallout3.esm', iniDir: 'Fallout3', ini: 'FalloutPrefs.ini',
+                dlls: 'd3dx9_42.dll,D3DCompiler_42.dll,binkw32.dll,libvorbis.dll,libvorbisfile.dll',
+                sha: '6d09781426a5c61aed59addec130a8009849e3c7', define: 'GAME_FALLOUT3'],
+    // Fallout: New Vegas 1.4.0.525. sha: the Steam FalloutNV.exe (decrypted at load by
+    // runtime/steamstub.c) and the same exe after tools/steamstub_unpack.py. A DRM-free
+    // exe from another store only works if gen/ was lifted from it: add its SHA-1 here.
+    falloutnv: [pkg: 'com.tj.fallout', app: 'Fallout', title: 'Fallout Recompiled', name: 'Fallout: New Vegas',
+                exe: 'FalloutNV.exe', esm: 'FalloutNV.esm', iniDir: 'FalloutNV', ini: 'FalloutPrefs.ini',
+                dlls: 'd3dx9_38.dll,binkw32.dll,libvorbis.dll,libvorbisfile.dll',
+                sha: 'd068f394521a67c6e74fe572f59bd1be71e855f3,6c5dcb6173c8509272f83bacfb5b11b664e00012', define: 'GAME_FALLOUTNV'],
+]
+def g = games[game]
+if (g == null) throw new GradleException("unknown -Pgame=" + game + " (oblivion, fallout3 or falloutnv)")
+
+android {
+    namespace "com.tj.oblivion"
+    compileSdkVersion 34
+    ndkVersion project.hasProperty('ndkVersion') ? project.property('ndkVersion') : null
+    defaultConfig {
+        applicationId g.pkg
+        resValue "string", "app_name", g.app
+        // What the launcher shows, checks and writes, per game
+        buildConfigField "String", "LAUNCHER_TITLE", '"' + g.title + '"'
+        buildConfigField "String", "GAME_NAME", '"' + g.name + '"'
+        buildConfigField "String", "GAME_EXE", '"' + g.exe + '"'
+        buildConfigField "String", "GAME_ESM", '"' + g.esm + '"'
+        buildConfigField "String", "GAME_INI_DIR", '"' + g.iniDir + '"'
+        buildConfigField "String", "GAME_INI", '"' + g.ini + '"'
+        buildConfigField "String", "GAME_DLLS", '"' + g.dlls + '"'
+        buildConfigField "String", "GAME_SHA", '"' + g.sha + '"'
+        buildConfigField "boolean", "DUAL", dual ? "true" : "false"
+        minSdkVersion 28
+        targetSdkVersion 29  // legacy storage: plain file access with the normal storage prompt
+        versionCode 1
+        versionName dual ? "0.1-dual" : "0.1"
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_shared", "-DANDROID_PLATFORM=android-28",
+                          "-DPORT_GAME=" + g.define
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+    buildTypes {
+        // The recompiled game is large; debug builds would be unusably slow.
+        debug {
+            externalNativeBuild { cmake { arguments "-DCMAKE_BUILD_TYPE=Release" } }
+            debuggable true
+            jniDebuggable false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path 'jni/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+    packagingOptions {
+        jniLibs { useLegacyPackaging true }
+    }
+    lint { abortOnError false }
+    buildFeatures { buildConfig true }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+}
