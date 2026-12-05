@@ -2,13 +2,15 @@
 
 An unofficial "native" Android port of the PC version of *Fallout: New Vegas* with WIP support for *Fallout 3*. It should run on any arm64 phone with Vulkan 1.1 and is tested on a Snapdragon device with an Adreno 610 GPU (Retroid Pocket Duo Lite, if anyone is curious).
 
-This project contains no code from any other port and was developed entirely from scratch (well, mostly - it's based on my [Oblivion port](https://github.com/ttom795/Oblivion_Android)).
+This project contains no code from any other port and was developed entirely from scratch (well, mostly - it's based on my [Oblivion](https://github.com/ttom795/Oblivion_Android) and [Skyrim](https://github.com/ttom795/Skyrim_Android) ports).
 
-This repository contains no game code or data. You need your own copy of the PC game, which is used as a basis for the recompilation.
+This repository contains no game code or data. You need your own copy of the PC game, which is used as a basis for the recompilation. 
 
 Discord: http://discord.gg/df3cK2JCqs
 
-#### This is a WIP build!
+### Note 
+* This is a WIP build, crashes are expected.
+* Fallout 3 is required to be patched by the [Fallout Anniversary Patcher](https://www.nexusmods.com/fallout3/mods/24913) before playing.
 
 Youtube link below:
 <div align="center">
