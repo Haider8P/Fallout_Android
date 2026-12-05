@@ -4,7 +4,7 @@ An unofficial "native" Android port of the PC versions of *Fallout: New Vegas* a
 
 This project contains no code from any other port and was developed entirely from scratch (well, mostly - it's based on my [Oblivion](https://github.com/ttom795/Oblivion_Android) and [Skyrim](https://github.com/ttom795/Skyrim_Android) ports).
 
-This repository contains no game code or data. You need your own copy of the PC game, which is used as a basis for the recompilation. 
+This repository contains no game code or data. You need your own copy of the PC games, which are used as a basis for the recompilation. 
 
 Discord: http://discord.gg/df3cK2JCqs
 
