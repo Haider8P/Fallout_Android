@@ -1,6 +1,6 @@
 # Fallout for Android
 
-An unofficial "native" Android port of the PC version of *Fallout: New Vegas* and *Fallout 3*. It should run on any arm64 phone with Vulkan 1.1 and is tested on a Snapdragon device with an Adreno 610 GPU (Retroid Pocket Duo Lite, if anyone is curious).
+An unofficial "native" Android port of the PC versions of *Fallout: New Vegas* and *Fallout 3*. It should run on any arm64 phone with Vulkan 1.1 and is tested on a Snapdragon device with an Adreno 610 GPU (Retroid Pocket Duo Lite, if anyone is curious).
 
 This project contains no code from any other port and was developed entirely from scratch (well, mostly - it's based on my [Oblivion](https://github.com/ttom795/Oblivion_Android) and [Skyrim](https://github.com/ttom795/Skyrim_Android) ports).
 
