@@ -4,13 +4,12 @@ An unofficial "native" Android port of the PC versions of *Fallout: New Vegas* a
 
 This project contains no code from any other port and was developed entirely from scratch (well, mostly - it's based on my [Oblivion](https://github.com/ttom795/Oblivion_Android) and [Skyrim](https://github.com/ttom795/Skyrim_Android) ports).
 
-This repository contains no game code or data. You need your own copy of the PC games, which are used as a basis for the recompilation. 
+This repository contains no game code or data. You need your own copy of the PC games, which are used as a basis for the recompilation.
 
 Discord: http://discord.gg/df3cK2JCqs
 
 ### Note 
 * This is a WIP build, crashes are expected.
-* Fallout 3 is required to be patched by the [Fallout Anniversary Patcher](https://www.nexusmods.com/fallout3/mods/24913) before playing.
 
 Youtube link below:
 <div align="center">
@@ -18,6 +17,13 @@ Youtube link below:
      <img src="https://img.youtube.com/vi/xxxxxxxxx/maxresdefault.jpg" width="75%">
    </a>
 </div>
+
+### Supported versions:
+* **Fallout 3:**
+  * GoG v1.7.0.3
+  * Steam v1.7.0.4 patched by the [Fallout Anniversary Patcher](https://www.nexusmods.com/fallout3/mods/24913)
+* **Fallout: New Vegas:**
+  * Steam v1.4.0.525
 
 ## Build
 **Windows:** run `build_windows_falloutnv.bat C:\path\to\FalloutNVFolder`. It does steps 2 to 4 below with `tools/regen_gen_falloutnv.py`, with no WSL needed. Set `ANDROID_HOME` first. The script downloads a portable JDK 17 into `.jdk` if it isn't there. **Linux/macOS:** run `python3 tools/regen_gen_falloutnv.py GAME`, then step 4.
