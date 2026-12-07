@@ -8,9 +8,6 @@ This repository contains no game code or data. You need your own copy of the PC 
 
 Discord: http://discord.gg/df3cK2JCqs
 
-### Note 
-* This is a WIP build, crashes are expected.
-
 Youtube link below:
 <div align="center">
    <a href="https://www.youtube.com/watch?v=supT1YRPZcw">
