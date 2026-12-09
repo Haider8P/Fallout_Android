@@ -18,9 +18,10 @@ Youtube link below:
 ### Supported versions:
 * **Fallout 3:**
   * GoG v1.7.0.3
-  * Steam v1.7.0.4 patched by the [Fallout Anniversary Patcher](https://www.nexusmods.com/fallout3/mods/24913)
+  * Steam v1.7.0.4 - patched by the [Fallout Anniversary Patcher](https://www.nexusmods.com/fallout3/mods/24913)
 * **Fallout: New Vegas:**
-  * Steam v1.4.0.525
+  * Steam v1.4.0.525 - ROW/Non-PCR version
+  * Epic Games v1.4.0.1338 - patched by the [Epic Games Patcher](https://www.nexusmods.com/newvegas/mods/81281)
 
 ## Build
 **Windows:** run `build_windows_falloutnv.bat C:\path\to\FalloutNVFolder`. It does steps 2 to 4 below with `tools/regen_gen_falloutnv.py`, with no WSL needed. Set `ANDROID_HOME` first. The script downloads a portable JDK 17 into `.jdk` if it isn't there. **Linux/macOS:** run `python3 tools/regen_gen_falloutnv.py GAME`, then step 4.
