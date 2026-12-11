@@ -2,6 +2,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_vulkan.h>
+#include <SDL2/SDL_syswm.h>
 
 #include <wsi/native_wsi.h>
 
@@ -23,6 +24,23 @@ namespace {
 #endif
 
 namespace dxvk::wsi {
+
+  void* getNativeWindow(HWND hWindow) {
+#ifdef __ANDROID__
+    NativeSurface ns;
+    if (nativeSurface(hWindow, &ns))
+      return ns.window;
+
+    SDL_Window* window = fromHwnd(hWindow);
+    SDL_SysWMinfo info;
+    SDL_VERSION(&info.version);
+    if (window && SDL_GetWindowWMInfo(window, &info)
+        && info.subsystem == SDL_SYSWM_ANDROID)
+      return info.info.android.window;
+#endif
+    return nullptr;
+  }
+
 
   VkResult createSurface(
           HWND                hWindow,
