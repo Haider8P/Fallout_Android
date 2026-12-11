@@ -191,8 +191,9 @@ namespace dxvk::vk {
     PresenterDevice   m_device;
     PresenterInfo     m_info;
 
-    HWND              m_window      = nullptr;
-    VkSurfaceKHR      m_surface     = VK_NULL_HANDLE;
+    HWND              m_window        = nullptr;
+    VkSurfaceKHR      m_surface       = VK_NULL_HANDLE;
+    void*             m_nativeWindow  = nullptr;
     VkSwapchainKHR    m_swapchain   = VK_NULL_HANDLE;
 
     std::vector<PresenterImage> m_images;
