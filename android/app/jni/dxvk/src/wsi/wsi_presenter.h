@@ -18,4 +18,11 @@ namespace dxvk::wsi {
     const Rc<vk::InstanceFn>& vki,
           VkSurfaceKHR*       pSurface);
 
+  /**
+    * \brief Returns the current native window backing an SDL window.
+    *
+    * Returns nullptr on platforms where native window identity is unavailable.
+    */
+  void* getNativeWindow(HWND hWindow);
+
 }
