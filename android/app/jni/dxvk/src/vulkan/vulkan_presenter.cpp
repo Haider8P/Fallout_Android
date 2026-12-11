@@ -47,6 +47,12 @@ namespace dxvk::vk {
 
 
   VkResult Presenter::acquireNextImage(PresenterSync& sync, uint32_t& index) {
+    // Android may replace the ANativeWindow while the SDL window object survives.
+    // Never wait on an acquire operation against the old surface/swapchain.
+    void* nativeWindow = wsi::getNativeWindow(m_window);
+    if (nativeWindow && nativeWindow != m_nativeWindow)
+      return VK_ERROR_OUT_OF_DATE_KHR;
+
     sync = m_semaphores.at(m_frameIndex);
 
     // Don't acquire more than one image at a time
@@ -65,6 +71,11 @@ namespace dxvk::vk {
 
 
   VkResult Presenter::presentImage() {
+    // The Android surface can be replaced between acquire and present.
+    void* nativeWindow = wsi::getNativeWindow(m_window);
+    if (nativeWindow && nativeWindow != m_nativeWindow)
+      return VK_ERROR_OUT_OF_DATE_KHR;
+
     PresenterSync sync = m_semaphores.at(m_frameIndex);
 
     VkPresentInfoKHR info;
@@ -102,6 +113,20 @@ namespace dxvk::vk {
 
   
   VkResult Presenter::recreateSwapChain(const PresenterDesc& desc) {
+    // A new SurfaceView surface may arrive without recreating the SDL_Window.
+    // In that case the old VkSurfaceKHR is permanently tied to the old ANativeWindow.
+    void* nativeWindow = wsi::getNativeWindow(m_window);
+    if (nativeWindow && nativeWindow != m_nativeWindow) {
+      if (m_swapchain)
+        destroySwapchain();
+      if (m_surface)
+        destroySurface();
+
+      VkResult surfaceStatus = createSurface();
+      if (surfaceStatus != VK_SUCCESS)
+        return surfaceStatus;
+    }
+
     if (m_swapchain)
       destroySwapchain();
 
@@ -452,6 +477,8 @@ namespace dxvk::vk {
     
     if (status != VK_SUCCESS)
       return status;
+
+    m_nativeWindow = wsi::getNativeWindow(m_window);
     
     VkBool32 supportStatus = VK_FALSE;
 
@@ -487,7 +514,10 @@ namespace dxvk::vk {
 
 
   void Presenter::destroySurface() {
-    m_vki->vkDestroySurfaceKHR(m_vki->instance(), m_surface, nullptr);
+    if (m_surface)
+      m_vki->vkDestroySurfaceKHR(m_vki->instance(), m_surface, nullptr);
+    m_surface = VK_NULL_HANDLE;
+    m_nativeWindow = nullptr;
   }
 
 }
